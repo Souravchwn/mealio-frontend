@@ -5,7 +5,7 @@
  * when configured, and falls back to a per-process sliding window otherwise.
  */
 
-import { getRedis } from './redis'
+import { getRedis, markRedisDown } from './redis'
 import { LOGIN_MAX_ATTEMPTS, LOGIN_IP_MAX_FAILURES, LOGIN_WINDOW_MS } from './constants'
 
 interface Window {
@@ -84,6 +84,7 @@ export async function checkRateLimit(
       }
       return { allowed: true }
     } catch (err) {
+      markRedisDown(err)
       console.error('[rate-limit] redis failed, using memory fallback', err)
     }
   }
@@ -120,6 +121,7 @@ export async function peekRateLimit(
       const ttl = await redis.pttl(`mealio:ratelimit:${name}:${key}`)
       return { allowed: false, retryAfterMs: ttl > 0 ? ttl : windowMs }
     } catch (err) {
+      markRedisDown(err)
       console.error('[rate-limit] redis failed, using memory fallback', err)
     }
   }
@@ -136,6 +138,7 @@ export async function recordRateLimit(name: string, key: string, maxRequests: nu
       if (count === 1) await redis.pexpire(redisKey, windowMs)
       return
     } catch (err) {
+      markRedisDown(err)
       console.error('[rate-limit] redis failed, using memory fallback', err)
     }
   }
@@ -149,6 +152,7 @@ export async function clearRateLimit(name: string, key: string, maxRequests: num
       await redis.del(`mealio:ratelimit:${name}:${key}`)
       return
     } catch (err) {
+      markRedisDown(err)
       console.error('[rate-limit] redis failed, using memory fallback', err)
     }
   }

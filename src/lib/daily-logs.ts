@@ -14,7 +14,7 @@
  */
 
 import { prisma } from './prisma'
-import { getRedis, redisDel, redisGet, redisSet } from './redis'
+import { getRedis, markRedisDown, redisDel, redisGet, redisSet } from './redis'
 import { getBulkMealDefaults, getDayType, type MealDefaults, type DayType } from './meal-preferences'
 import { getCurrentPeriod } from './period'
 import { requireMessSettings, todayIn, dateIn } from './mess-settings'
@@ -38,7 +38,10 @@ async function purgeOldRecordsOncePerDay(): Promise<void> {
   const redis = getRedis()
   if (redis) {
     const day = new Date().toISOString().slice(0, 10)
-    const first = await redis.set(`mealio:cleanup:${day}`, 1, { nx: true, ex: MARKER_TTL_SECONDS }).catch(() => null)
+    const first = await redis.set(`mealio:cleanup:${day}`, 1, { nx: true, ex: MARKER_TTL_SECONDS }).catch((err) => {
+      markRedisDown(err)
+      return null
+    })
     if (!first) return
   } else if (Math.random() > 0.01) {
     return
