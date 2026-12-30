@@ -1,0 +1,89 @@
+/* Flat line drawings in the khata's ink. Colours come from the landing page's own tokens. */
+.art {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.paper {
+    fill: var(--lp-paper);
+}
+
+.marked {
+    fill: #c4f04d;
+    stroke: #1a2e05;
+}
+
+.weekend {
+    stroke: var(--lp-rule-strong);
+}
+
+.tick {
+    stroke: var(--lp-margin);
+    stroke-width: 2.2;
+}
+
+.price {
+    fill: currentColor;
+    stroke: none;
+    font-family: var(--lp-num);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.draw {
+    stroke-dasharray: 1;
+}
+
+.pop {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Waiting to be scrolled to */
+:global([data-play="false"]) .draw {
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+
+:global([data-play="false"]) .pop,
+:global([data-play="false"]) .drop {
+    opacity: 0;
+}
+
+/* Played once */
+:global([data-play="true"]) .draw {
+    animation: draw 0.5s calc(var(--i) * 90ms) ease-out both;
+}
+
+:global([data-play="true"]) .pop {
+    animation: pop 0.4s calc(var(--i) * 130ms) ease-out both;
+}
+
+:global([data-play="true"]) .drop {
+    animation: drop 0.55s calc(var(--i) * 130ms) cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+
+@keyframes draw {
+    from {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+    1% {
+        opacity: 1;
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}
+
+@keyframes drop {
+    from {
+        opacity: 0;
+        transform: translateY(-28px);
+    }
+}

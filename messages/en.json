@@ -27,15 +27,15 @@
         },
         "hero": {
             "badge": "Made for shared homes, hostels and messes",
-            "title": "Your mess,",
-            "titleHighlight": "on autopilot.",
-            "subtitle": "Meals count themselves every day. Bazaar and deposits turn into a live meal rate. Everyone sees their balance, and nobody does the math in a group chat again.",
+            "title": "The mess khata that",
+            "titleHighlight": "adds itself up",
+            "subtitle": "Meals are counted every day. Log the bazaar and deposits, and everyone sees the meal rate and their own balance.",
             "cta": "Start for free",
             "ctaSecondary": "See how it works"
         },
         "features": {
-            "title": "Everything your mess needs",
-            "subtitle": "From daily meal toggles to monthly settlements, all in one place.",
+            "title": "What it keeps track of",
+            "subtitle": "Daily meals through to the month-end settlement.",
             "mealToggle": {
                 "title": "Meals count themselves",
                 "description": "Your defaults are counted every day without anyone logging in. Skip a meal or add a guest with one tap, before the cutoff."
@@ -62,26 +62,26 @@
             }
         },
         "roles": {
-            "title": "Built for everyone in your mess",
+            "title": "Who does what",
             "member": {
                 "title": "Members",
                 "description": "Toggle meals, add guests and check your balance, all from your phone."
             },
             "manager": {
                 "title": "Meal manager",
-                "description": "Log daily bazaar expenses and track the live meal rate effortlessly."
+                "description": "Log the bazaar and watch the live meal rate."
             },
             "admin": {
                 "title": "Admin",
-                "description": "Full control over the month matrix, settlements, members and the audit trail."
+                "description": "The month matrix, settlements, members and the audit trail."
             },
             "cook": {
                 "title": "Cook",
-                "description": "One big number: today's headcount. No clutter, just clarity."
+                "description": "One big number: how many are eating today."
             }
         },
         "cta": {
-            "title": "Ready to fix your mess?",
+            "title": "Start this month’s khata",
             "subtitle": "Set it up in a few minutes. Free while we grow.",
             "button": "Create your mess"
         },
@@ -94,20 +94,6 @@
             "support": "Support",
             "privacy": "Privacy",
             "terms": "Terms"
-        },
-        "facts": {
-            "taps": {
-                "value": "0",
-                "label": "taps needed on a normal day"
-            },
-            "auto": {
-                "value": "Live",
-                "label": "meal rate after every bazaar"
-            },
-            "lang": {
-                "value": "EN · বাং",
-                "label": "English and Bangla"
-            }
         },
         "steps": {
             "title": "How it works",
@@ -141,7 +127,8 @@
             "depositedValue": "৳2,800",
             "balance": "Ahead by",
             "balanceValue": "+৳1,240",
-            "note": "Worked out the moment the bazaar is logged."
+            "note": "Worked out the moment the bazaar is logged.",
+            "circleRate": "৳30"
         }
     },
     "auth": {

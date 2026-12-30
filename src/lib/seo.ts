@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/site-url";
 
 /**
- * Public site address, from NEXT_PUBLIC_APP_URL (see DEPLOY.md). Canonical URLs, the sitemap,
- * robots.txt and share cards are all built from it, so production must set the final https address.
+ * Public site address, from siteUrl(): APP_URL, NEXT_PUBLIC_APP_URL, else the Vercel domain. Canonical URLs, the sitemap,
+ * robots.txt and share cards are all built from it.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, "");
+export const SITE_URL = siteUrl();
 
 export type Locale = (typeof routing.locales)[number];
 

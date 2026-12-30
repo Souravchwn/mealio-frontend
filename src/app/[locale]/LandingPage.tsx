@@ -4,6 +4,8 @@ import { ThemeToggle } from "@/components/composed/ThemeToggle/ThemeToggle";
 import { LocaleSwitcher } from "@/components/composed/LocaleSwitcher/LocaleSwitcher";
 import { AuthLink } from "./landing/AuthLink";
 import { StickyCta } from "./landing/StickyCta";
+import { InView } from "./landing/InView";
+import { StepArt } from "./landing/StepArt";
 import styles from "./landing.module.css";
 
 /** The brand mark: a khata (ledger notebook) with its margin line and two ruled lines. */
@@ -20,7 +22,6 @@ function KhataMark({ size = 22 }: { size?: number }) {
 const FEATURES = ["mealToggle", "expense", "headcount", "matrix", "telegram", "finance"] as const;
 const ROLES = ["member", "manager", "admin", "cook"] as const;
 const STEPS = ["one", "two", "three"] as const;
-const FACTS = ["taps", "auto", "lang"] as const;
 
 /**
  * Landing page, designed as the mess's own khata: ruled paper, a margin line and the month's
@@ -86,14 +87,6 @@ export default async function LandingPage({ locale }: { locale: string }) {
                                 {t("hero.ctaSecondary")}
                             </a>
                         </div>
-                        <ul className={styles.facts}>
-                            {FACTS.map((k) => (
-                                <li key={k}>
-                                    <span className={styles.factValue}>{t(`facts.${k}.value`)}</span>
-                                    <span className={styles.factLabel}>{t(`facts.${k}.label`)}</span>
-                                </li>
-                            ))}
-                        </ul>
                     </div>
 
                     <figure className={styles.ledger} aria-label={`${ledger("label")}: ${ledger("title")}`}>
@@ -114,7 +107,13 @@ export default async function LandingPage({ locale }: { locale: string }) {
                             </div>
                             <div className={`${styles.row} ${styles.rowTotal}`}>
                                 <dt>{ledger("rate")}</dt>
-                                <dd>{ledger("rateValue")}</dd>
+                                <dd className={styles.circled}>
+                                    {ledger("rateValue")}
+                                    {/* the manager's red pen */}
+                                    <svg viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden>
+                                        <path pathLength={1} d="M96 7C70 1 24 3 9 16S14 40 56 41s66-8 58-22S82 4 44 8" />
+                                    </svg>
+                                </dd>
                             </div>
                             <div className={`${styles.row} ${styles.rowMember}`}>
                                 <dt>
@@ -147,6 +146,9 @@ export default async function LandingPage({ locale }: { locale: string }) {
                                     <h3 className={styles.itemTitle}>{t(`steps.${k}.title`)}</h3>
                                     <p className={styles.itemText}>{t(`steps.${k}.description`)}</p>
                                 </div>
+                                <InView className={styles.stepArt}>
+                                    <StepArt step={k} rate={ledger("circleRate")} />
+                                </InView>
                             </li>
                         ))}
                     </ol>

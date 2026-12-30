@@ -28,22 +28,11 @@ export default function OpengraphImage() {
                 }}
             >
                 <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-                    <div
-                        style={{
-                            width: 88,
-                            height: 88,
-                            borderRadius: 24,
-                            background: "#c4f04d",
-                            color: "#1a2e05",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            fontSize: 56,
-                            fontWeight: 800,
-                        }}
-                    >
-                        M
-                    </div>
+                    <svg width="88" height="88" viewBox="0 0 24 24" fill="none">
+                        <rect x="3.5" y="2.5" width="17" height="19" rx="2.5" stroke="#efe9de" strokeWidth="1.8" />
+                        <path d="M8.5 2.5v19" stroke="#e0674f" strokeWidth="1.8" />
+                        <path d="M11.5 9h5.5M11.5 13h5.5M11.5 17h3" stroke="#efe9de" strokeWidth="1.8" strokeLinecap="round" />
+                    </svg>
                     <div style={{ fontSize: 80, fontWeight: 700, letterSpacing: -2 }}>Mealtill</div>
                 </div>
                 <div style={{ fontSize: 52, fontWeight: 500, marginTop: 48, lineHeight: 1.15 }}>
