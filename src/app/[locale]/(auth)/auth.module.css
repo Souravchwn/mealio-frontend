@@ -488,3 +488,25 @@ fieldset.field {
     background: var(--color-primary);
     color: var(--color-on-primary);
 }
+
+/* the theme switch floats in the help dock on phones; leave room under the form for it */
+@media (max-width: 767px) {
+    .prefs > :last-child {
+        display: none;
+    }
+
+    .switchAuth {
+        padding-bottom: 128px;
+    }
+}
+
+/* the same lime button as the home page, in both themes */
+.page {
+    --color-fill-primary: #c4f04d;
+    --color-fill-primary-hover: #d4f77a;
+    --color-on-fill-primary: #1a2e05;
+}
+
+.form button[type="submit"] {
+    border: 1.5px solid #1a2e05;
+}

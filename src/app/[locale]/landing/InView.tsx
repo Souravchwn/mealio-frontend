@@ -21,7 +21,7 @@ export function InView({ className, children }: { className?: string; children: 
                 el.dataset.play = "true";
                 io.disconnect();
             },
-            { threshold: 0.6 },
+            { threshold: 0.2 },
         );
         io.observe(el);
         return () => io.disconnect();

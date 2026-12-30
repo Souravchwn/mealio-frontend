@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HelpDock } from "@/components/composed/HelpDock/HelpDock";
 import { KhataMark } from "@/components/composed/KhataMark";
 import { getTranslations } from "next-intl/server";
 import { ThemeToggle } from "@/components/composed/ThemeToggle/ThemeToggle";
@@ -217,6 +218,8 @@ export default async function LandingPage({ locale }: { locale: string }) {
                     <p className={styles.footerCopy}>{t("footer.copyright", { year })}</p>
                 </div>
             </footer>
+
+            <HelpDock raised />
 
             <StickyCta watch={["hero-actions", "start"]} className={styles.stickyCta}>
                 <AuthLink

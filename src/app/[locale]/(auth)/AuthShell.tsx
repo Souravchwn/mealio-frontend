@@ -10,6 +10,7 @@ import { LocaleSwitcher } from "@/components/composed/LocaleSwitcher/LocaleSwitc
 import { KhataMark } from "@/components/composed/KhataMark";
 import { DinnerScene } from "../landing/KitchenStory";
 import { PeekingPets } from "./PeekingCat";
+import { HelpDock } from "@/components/composed/HelpDock/HelpDock";
 import styles from "./auth.module.css";
 
 /** Split auth layout: ink brand panel with the mess at dinner + form side. */
@@ -62,6 +63,7 @@ export function AuthShell({ title, subtitle, children, footer }: {
                     <p className={styles.switchAuth}>{footer}</p>
                 </div>
             </main>
+            <HelpDock />
         </div>
     );
 }

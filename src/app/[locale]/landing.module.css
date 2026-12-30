@@ -735,3 +735,53 @@
         display: none;
     }
 }
+
+/* ── Phones ──────────────────────────────────────────────────────────────── */
+@media (max-width: 559px) {
+    /* language and theme stay reachable */
+    .navPrefs {
+        display: inline-flex;
+    }
+
+    .navInner,
+    .navActions,
+    .navPrefs {
+        gap: 4px;
+    }
+
+    .heroActions {
+        flex-direction: column;
+    }
+
+    .roles {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+    }
+
+    .stepArt {
+        max-width: 128px;
+    }
+}
+
+/* the theme switch floats in the help dock on phones */
+@media (max-width: 767px) {
+    .navPrefs > :last-child {
+        display: none;
+    }
+}
+
+/* ── One button colour in both themes: lime, with an ink outline ─────────── */
+.landing .btnPrimary {
+    border: 1.5px solid #1a2e05;
+    background: #c4f04d;
+    color: #1a2e05;
+}
+
+.landing .btnPrimary:hover {
+    background: #d4f77a;
+}
+
+.navPrefs {
+    --color-primary: #c4f04d;
+    --color-on-primary: #1a2e05;
+}

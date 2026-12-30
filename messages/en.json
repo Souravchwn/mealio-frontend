@@ -131,7 +131,7 @@
             "circleRate": "৳30"
         },
         "story": {
-            "hint": "Tap a picture",
+            "hint": "Tap the pictures",
             "bazaar1": "Fish again?",
             "bazaar2": "Hey! Not the fish!",
             "bazaar3": "Who finished the onions?",
@@ -1400,5 +1400,50 @@
         "homeTitle": "Mealtill | Smart mess management",
         "description": "Meal tracking, shared grocery costs and a fair monthly settlement for messes, hostels and shared homes, wherever you live.",
         "supportTitle": "Support"
+    },
+    "help": {
+        "title": "Mealtill helper",
+        "hello": "Hi! Pick a question and I’ll answer.",
+        "open": "Open help",
+        "close": "Close",
+        "support": "Still stuck? Contact support",
+        "faq": {
+            "what": {
+                "q": "What is Mealtill?",
+                "a": "A khata for your mess. It counts meals, tracks bazaar and deposits, and shows the meal rate and everyone’s balance."
+            },
+            "free": {
+                "q": "Is it free?",
+                "a": "Yes, it is free while we grow."
+            },
+            "start": {
+                "q": "How do I start a mess?",
+                "a": "Tap “Create one” on the sign in page and choose “Start a new mess”. You become the admin and can invite everyone."
+            },
+            "join": {
+                "q": "How do I join a mess?",
+                "a": "Ask your mess admin for the invite code, then choose “Join with a code” when you sign up. The admin may need to approve you."
+            },
+            "meals": {
+                "q": "How are meals counted?",
+                "a": "Your usual meals are counted every day. Turn a meal off or on before the cutoff time your mess has set."
+            },
+            "rate": {
+                "q": "How is the meal rate worked out?",
+                "a": "Roughly, the bazaar cost divided by the meals eaten. Your mess settings decide how guest meals count."
+            },
+            "guests": {
+                "q": "Can I add guests?",
+                "a": "Yes. Add guests for each meal on the Meals page."
+            },
+            "password": {
+                "q": "I forgot my password",
+                "a": "Use “Forgot password?” on the sign in page. If no email arrives, your mess admin can give you a one-time code."
+            },
+            "telegram": {
+                "q": "Is there a Telegram bot?",
+                "a": "Yes. Link it in Settings, then turn meals on or off and check your balance from Telegram."
+            }
+        }
     }
 }

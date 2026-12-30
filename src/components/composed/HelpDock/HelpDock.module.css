@@ -1,0 +1,150 @@
+/* Floating help bot; on phones the theme switch floats with it (desktop has it in the top bar). */
+.dock {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+@media (max-width: 767px) {
+    .dock {
+        right: 16px;
+        bottom: calc(16px + var(--safe-bottom));
+    }
+
+    .dock[data-raised="true"] {
+        bottom: calc(88px + var(--safe-bottom));
+    }
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme,
+.botBtn {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.45);
+}
+
+.theme {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+    .theme {
+        display: none;
+    }
+}
+
+.botBtn {
+    width: 56px;
+    height: 56px;
+    border: 0;
+    background: #c4f04d;
+    color: #1a2e05;
+    cursor: pointer;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    width: min(340px, calc(100vw - 32px));
+    max-height: min(480px, calc(100dvh - 240px));
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.5);
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 4px 4px 16px;
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 600;
+}
+
+.close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.chat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.log,
+.pair {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bot,
+.me {
+    max-width: 88%;
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+.bot {
+    align-self: flex-start;
+    background: var(--color-bg-subtle);
+}
+
+.me {
+    align-self: flex-end;
+    background: #c4f04d;
+    color: #1a2e05;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 1px solid var(--color-border-hover);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.support {
+    font-weight: 600;
+    text-decoration: underline;
+}

@@ -123,3 +123,9 @@
         transform: scaleY(0.1);
     }
 }
+
+@media (max-width: 559px) {
+    .cat {
+        width: 224px;
+    }
+}
