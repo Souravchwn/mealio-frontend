@@ -6,6 +6,8 @@ import { AuthLink } from "./landing/AuthLink";
 import { StickyCta } from "./landing/StickyCta";
 import { InView } from "./landing/InView";
 import { StepArt } from "./landing/StepArt";
+import { KitchenStory } from "./landing/KitchenStory";
+import { RoleArt } from "./landing/RoleArt";
 import styles from "./landing.module.css";
 
 /** The brand mark: a khata (ledger notebook) with its margin line and two ruled lines. */
@@ -136,6 +138,15 @@ export default async function LandingPage({ locale }: { locale: string }) {
                     </figure>
                 </section>
 
+                <KitchenStory
+                    hint={t("story.hint")}
+                    lines={{
+                        bazaar: ["1", "2", "3"].map((n) => t(`story.bazaar${n}`)),
+                        cook: ["1", "2", "3"].map((n) => t(`story.cook${n}`)),
+                        dinner: ["1", "2", "3"].map((n) => t(`story.dinner${n}`)),
+                    }}
+                />
+
                 <section className={styles.section} id="how">
                     <h2 className={styles.sectionTitle}>{t("steps.title")}</h2>
                     <ol className={styles.steps}>
@@ -174,6 +185,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
                     <ul className={styles.roles}>
                         {ROLES.map((k) => (
                             <li key={k} className={styles.role}>
+                                <RoleArt role={k} />
                                 <h3 className={styles.itemTitle}>{t(`roles.${k}.title`)}</h3>
                                 <p className={styles.itemText}>{t(`roles.${k}.description`)}</p>
                             </li>

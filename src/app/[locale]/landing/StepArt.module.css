@@ -87,3 +87,7 @@
         transform: translateY(-28px);
     }
 }
+
+.pen {
+    stroke: var(--lp-margin);
+}

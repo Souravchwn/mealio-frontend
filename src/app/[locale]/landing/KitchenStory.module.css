@@ -1,0 +1,399 @@
+/* Hand-drawn mess kitchen. Ink and paper colours come from the landing page's tokens. */
+.story {
+    display: grid;
+    gap: 24px;
+    max-width: var(--lp-max);
+    margin: 0 auto;
+    padding: 24px var(--page-gutter) 64px;
+}
+
+.panel {
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+}
+
+.panel svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 760px) {
+    .story {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.ink {
+    stroke-dasharray: 1;
+}
+
+.accent {
+    stroke: var(--lp-margin);
+}
+
+.green {
+    stroke: #7fae1f;
+}
+
+.bulb {
+    fill: #c4f04d;
+    stroke: none;
+}
+
+.steam {
+    opacity: 0;
+    stroke: var(--lp-ink-2);
+}
+
+/* Drawn once, when scrolled to */
+:global([data-play="false"]) .ink {
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+
+:global([data-play="false"]) .bulb {
+    opacity: 0;
+}
+
+:global([data-play="true"]) .ink {
+    animation: draw 0.8s calc(var(--i) * 160ms) ease-in-out both;
+}
+
+/* Then the scene comes alive */
+@media (prefers-reduced-motion: no-preference) {
+    .walk {
+        animation: walk 1.6s ease-in-out infinite;
+    }
+
+    .legA,
+    .legB,
+    .stir,
+    .flame,
+    .lamp,
+    .bite {
+        transform-box: view-box;
+    }
+
+    .legA {
+        transform-origin: 210px 158px;
+        animation: step 1.6s ease-in-out infinite;
+    }
+
+    .legB {
+        transform-origin: 228px 158px;
+        animation: step 1.6s -0.8s ease-in-out infinite;
+    }
+
+    .stir {
+        animation: stir 2.4s ease-in-out infinite;
+    }
+
+    .flame {
+        transform-origin: 213px 172px;
+        animation: flicker 0.7s ease-in-out infinite alternate;
+    }
+
+    .steam path {
+        animation: steam 3s ease-in-out infinite;
+    }
+
+    .steam {
+        opacity: 1;
+    }
+
+    .steam path:nth-child(2) { animation-delay: -1s; }
+    .steam path:nth-child(3) { animation-delay: -2s; }
+
+    .lamp {
+        transform-origin: 160px 0;
+        animation: sway 5s ease-in-out infinite alternate;
+    }
+
+    .bite {
+        animation: bite 3.6s calc(var(--i) * -1.2s) ease-in-out infinite;
+    }
+}
+
+@keyframes draw {
+    from {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+    1% {
+        opacity: 1;
+    }
+}
+
+@keyframes walk {
+    25%,
+    75% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes step {
+    0%,
+    100% {
+        transform: rotate(-4deg);
+    }
+    50% {
+        transform: rotate(4deg);
+    }
+}
+
+@keyframes stir {
+    25% {
+        transform: translate(6px, 3px);
+    }
+    75% {
+        transform: translate(-6px, -2px);
+    }
+}
+
+@keyframes flicker {
+    to {
+        transform: scaleY(1.2);
+    }
+}
+
+@keyframes steam {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+}
+
+@keyframes sway {
+    from {
+        transform: rotate(-3deg);
+    }
+    to {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes bite {
+    8% {
+        transform: translateY(-4px);
+    }
+    16% {
+        transform: none;
+    }
+}
+
+/* ── Play ──────────────────────────────────────────────────────────────── */
+.hint {
+    grid-column: 1 / -1;
+    justify-self: center;
+    color: var(--lp-ink-2);
+    font-size: 0.9375rem;
+}
+
+.poke {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.bubble {
+    position: relative;
+    padding: 8px 16px;
+    border: 2px solid currentColor;
+    border-radius: 16px;
+    background: var(--lp-card);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    background: var(--lp-card);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.poke svg {
+    overflow: visible;
+}
+
+.paint path,
+.paint circle {
+    stroke: none;
+}
+
+.glow {
+    fill: #f2b441;
+    stroke: none;
+    opacity: 0.12;
+}
+
+.toss,
+.hearts {
+    opacity: 0;
+}
+
+.toss {
+    stroke: none;
+}
+
+:global([data-play="false"]) .paint,
+:global([data-play="false"]) .bubble,
+:global([data-play="false"]) .glow {
+    opacity: 0;
+}
+
+:global([data-play="true"]) .paint {
+    animation: fade 0.6s 1.2s ease-out both;
+}
+
+:global([data-play="true"]) .bubble {
+    animation: boing 0.5s 1.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .poke .bubble {
+        animation: boing 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    }
+
+    .poke:hover svg {
+        transform: translateY(-4px);
+    }
+
+    .poke svg {
+        transition: transform 0.2s ease;
+    }
+
+    .tail,
+    .paw,
+    .cat,
+    .diner {
+        transform-box: view-box;
+    }
+
+    .tail {
+        transform-origin: 314px 216px;
+        animation: wag 1.2s ease-in-out infinite alternate;
+    }
+
+    .paw {
+        transform-origin: 290px 202px;
+        animation: swipe 2.8s ease-in-out infinite;
+    }
+
+    /* tapped */
+    .poke[data-poke="true"] .walk,
+    .poke[data-poke="true"] .diner {
+        animation: hop 0.6s calc(var(--i, 0) * 100ms) ease-out 2;
+    }
+
+    .poke[data-poke="true"] .cat {
+        animation: pounce 1.2s ease-in-out;
+    }
+
+    .poke[data-poke="true"] .stir {
+        animation-duration: 0.4s;
+    }
+
+    .poke[data-poke="true"] .toss {
+        animation: toss 1.1s ease-out;
+    }
+
+    .poke[data-poke="true"] .hearts {
+        animation: rise 1.2s ease-out;
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes boing {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-6deg);
+    }
+}
+
+@keyframes wag {
+    from {
+        transform: rotate(-8deg);
+    }
+    to {
+        transform: rotate(14deg);
+    }
+}
+
+@keyframes swipe {
+    60%,
+    80% {
+        transform: none;
+    }
+    70% {
+        transform: rotate(28deg);
+    }
+}
+
+@keyframes hop {
+    40% {
+        transform: translateY(-16px);
+    }
+}
+
+@keyframes pounce {
+    35% {
+        transform: translate(-26px, -44px) rotate(-14deg);
+    }
+    70% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes toss {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-64px);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+@keyframes rise {
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+}

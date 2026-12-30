@@ -129,6 +129,18 @@
             "balanceValue": "+৳1,240",
             "note": "Worked out the moment the bazaar is logged.",
             "circleRate": "৳30"
+        },
+        "story": {
+            "hint": "Tap a picture",
+            "bazaar1": "Fish again?",
+            "bazaar2": "Hey! Not the fish!",
+            "bazaar3": "Who finished the onions?",
+            "cook1": "Ten more minutes!",
+            "cook2": "Extra spicy today",
+            "cook3": "How many are eating?",
+            "dinner1": "Who brought two guests?",
+            "dinner2": "One more plate, please",
+            "dinner3": "Best dal this month"
         }
     },
     "auth": {
