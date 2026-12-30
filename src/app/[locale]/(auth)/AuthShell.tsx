@@ -3,13 +3,16 @@
 import { useState, type InputHTMLAttributes, type ReactNode } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, Eye, EyeOff, Utensils } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { ThemeToggle } from "@/components/composed/ThemeToggle/ThemeToggle";
 import { LocaleSwitcher } from "@/components/composed/LocaleSwitcher/LocaleSwitcher";
+import { KhataMark } from "@/components/composed/KhataMark";
+import { DinnerScene } from "../landing/KitchenStory";
+import { PeekingPets } from "./PeekingCat";
 import styles from "./auth.module.css";
 
-/** Split auth layout: ink brand panel with one page of the khata + form side. */
+/** Split auth layout: ink brand panel with the mess at dinner + form side. */
 export function AuthShell({ title, subtitle, children, footer }: {
     title: string;
     subtitle: string;
@@ -19,6 +22,7 @@ export function AuthShell({ title, subtitle, children, footer }: {
     const locale = useLocale();
     const tc = useTranslations("common");
     const ta = useTranslations("auth.shell");
+    const ts = useTranslations("landing.story");
     const { isAuthenticated } = useAuth();
 
     return (
@@ -36,28 +40,22 @@ export function AuthShell({ title, subtitle, children, footer }: {
                 </div>
 
                 <div className={styles.brandBlock}>
-                    <span className={styles.brandMark}>
-                        <Utensils size={26} />
-                    </span>
-                    <h2 className={styles.brandName}>{tc("appName")}</h2>
+                    <h2 className={styles.brandName}>
+                        <KhataMark size={40} />
+                        {tc("appName")}
+                    </h2>
                     <p className={styles.brandTagline}>{ta("tagline")}</p>
                 </div>
 
-                {/* One page of the month's khata: what Mealtill works out for the mess */}
-                <div className={styles.ledger} aria-hidden>
-                    <p className={styles.ledgerTitle}>{ta("ledgerTitle")}</p>
-                    <div className={styles.ledgerRows}>
-                        <p className={styles.ledgerRow}><span>{ta("ledgerBazaar")}</span><span>৳ 18,420</span></p>
-                        <p className={styles.ledgerRow}><span>{ta("ledgerMeals")}</span><span>432</span></p>
-                    </div>
-                    <p className={styles.ledgerRate}><span>{ta("ledgerRate")}</span><span>৳ 42.64</span></p>
-                    <p className={styles.ledgerNote}>{ta("ledgerNote")}</p>
+                <div className={styles.scene}>
+                    <DinnerScene lines={[ts("dinner1"), ts("dinner2"), ts("dinner3")]} />
                 </div>
             </aside>
 
             {/* Form */}
             <main className={styles.formSide}>
                 <div className={styles.formContainer}>
+                    <PeekingPets />
                     <h1 className={styles.title}>{title}</h1>
                     <p className={styles.subtitle}>{subtitle}</p>
                     {children}

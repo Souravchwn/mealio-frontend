@@ -225,11 +225,6 @@
             "pendingClaimBody": "Your admin will confirm that you are {name}. After that, sign in with this email and password."
         },
         "shell": {
-            "ledgerTitle": "This month's khata",
-            "ledgerBazaar": "Bazaar so far",
-            "ledgerMeals": "Meals eaten",
-            "ledgerRate": "Meal rate",
-            "ledgerNote": "Worked out after every bazaar, for everyone to see",
             "tagline": "Meals, bazaar and money, sorted for your mess.",
             "stickerLunch": "Lunch is ON",
             "stickerLunchSub": "Locks at 10:00 AM",

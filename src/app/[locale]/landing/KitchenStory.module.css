@@ -397,3 +397,67 @@
         transform: translateY(-40px);
     }
 }
+
+/* ── Pets ──────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+    .parrot,
+    .mouse,
+    .dog,
+    .dogTail {
+        transform-box: view-box;
+    }
+
+    .parrot {
+        transform-origin: 76px 40px;
+        animation: bob 2.2s ease-in-out infinite;
+    }
+
+    .mouse {
+        animation: scurry 6s ease-in-out infinite;
+    }
+
+    .dogTail {
+        transform-origin: 93px 208px;
+        animation: wag 0.5s ease-in-out infinite alternate;
+    }
+
+    .poke[data-poke="true"] .parrot {
+        animation: flap 1.2s ease-in-out;
+    }
+
+    .poke[data-poke="true"] .mouse {
+        animation: dash 1.2s ease-in-out;
+    }
+
+    .poke[data-poke="true"] .dog {
+        animation: hop 0.6s ease-out 2;
+    }
+}
+
+@keyframes bob {
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes scurry {
+    45%,
+    60% {
+        transform: translateX(-10px);
+    }
+}
+
+@keyframes flap {
+    30% {
+        transform: translate(24px, -36px) rotate(-18deg);
+    }
+    65% {
+        transform: translate(-16px, -24px) rotate(14deg);
+    }
+}
+
+@keyframes dash {
+    45% {
+        transform: translateX(-230px);
+    }
+}

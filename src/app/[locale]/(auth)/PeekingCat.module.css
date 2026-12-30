@@ -1,0 +1,125 @@
+.cat {
+    display: block;
+    width: min(288px, 100%);
+    margin: 0 auto var(--space-4);
+    /* the bottom edge is the ledge it peeks over */
+    overflow: hidden;
+    border-bottom: 2px solid var(--color-text);
+    color: #2a1a0e;
+}
+
+.fur {
+    fill: #e8893a;
+    stroke: #2a1a0e;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+}
+
+.dogFur,
+.dogEar,
+.birdBody,
+.beak {
+    stroke: #2a1a0e;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+}
+
+.dogFur {
+    fill: #d9a566;
+}
+
+.dogEar {
+    fill: #7a4a28;
+}
+
+.birdBody {
+    fill: #7fae1f;
+}
+
+.beak {
+    fill: #e0674f;
+}
+
+.nose {
+    fill: #1c1a16;
+}
+
+.white {
+    fill: #fbf8f1;
+}
+
+.pupils {
+    fill: #1c1a16;
+    transition: transform 0.2s ease;
+}
+
+.line {
+    fill: none;
+    stroke: #2a1a0e;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+/* paws rest on the ledge */
+.pawLeft {
+    transform: translate(-14px, 8px);
+    transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.pawRight {
+    transform: translate(14px, 8px);
+    transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* typing anywhere else: look down at what is being written */
+:global(:has(> form input:focus)) > .cat .pupils {
+    transform: translate(0, 3px);
+}
+
+/* hidden password: no peeking */
+:global(:has(> form input[type="password"]:focus)) > .cat .pawLeft {
+    transform: translate(4px, -26px);
+}
+
+:global(:has(> form input[type="password"]:focus)) > .cat .pawRight {
+    transform: translate(-4px, -26px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .eyes {
+        transform-origin: 80px 55px;
+        animation: blink 4.5s infinite;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bird {
+        transform-origin: 292px 88px;
+        animation: tilt 2.6s ease-in-out infinite;
+    }
+}
+
+@keyframes tilt {
+    50% {
+        transform: rotate(9deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pawLeft,
+    .pawRight,
+    .pupils {
+        transition: none;
+    }
+}
+
+@keyframes blink {
+    0%,
+    94%,
+    100% {
+        transform: scaleY(1);
+    }
+    97% {
+        transform: scaleY(0.1);
+    }
+}

@@ -32,6 +32,15 @@ function Bazaar({ lines }: { lines: string[] }) {
                 <path fill="#8a5a3b" d="M28 168h100v52H28z" />
                 <path fill="#f2b441" d="M44 168c0-16 22-16 22 0zM66 168c0-16 22-16 22 0zM55 154c0-14 22-14 22 0z" />
             </g>
+            {/* the stall's parrot */}
+            <g className={styles.parrot}>
+                <g className={styles.paint}>
+                    <path fill="#7fae1f" d="M66 40c-6-16 0-28 12-28s14 14 8 28z" />
+                    <path fill="#3f9e8f" d="M68 38l-14 14 4-20z" />
+                    <path fill="#e0674f" d="M89 18c8 0 9 7 3 11l-3-4z" />
+                </g>
+                <Ink i={4} d="M66 40c-6-16 0-28 12-28s14 14 8 28zM68 38l-14 14 4-20M89 18c8 0 9 7 3 11M82 20h1" />
+            </g>
             {/* stall awning */}
             <Ink i={1} d="M20 70l12-30h92l12 30M20 70c5 12 19 12 24 0 5 12 18 12 23 0 5 12 18 12 23 0 5 12 18 12 23 0 4 11 16 12 23 0M28 80v140M128 80v140" />
             <Ink i={2} d="M28 168h100M44 168c0-16 22-16 22 0M66 168c0-16 22-16 22 0M55 154c0-14 22-14 22 0" />
@@ -86,6 +95,14 @@ function Cooking({ lines }: { lines: string[] }) {
                 <path fill="#3f9e8f" d="M74 94c-18 10-22 40-20 78h44c2-30 0-64-12-78z" />
                 <path fill="#e0674f" d="M66 112c10 6 22 6 30 0l2 60H62z" />
                 <path fill="#f4efe4" d="M62 66c-12-22 10-30 18-20 8-10 30-4 20 20-12-8-26-8-38 0z" />
+            </g>
+            {/* the kitchen mouse */}
+            <g className={styles.mouse}>
+                <g className={styles.paint}>
+                    <path fill="#b8b0a4" d="M270 219c0-18 26-20 36 0z" />
+                    <path fill="#f2b441" d="M258 219v-12l12 12z" />
+                </g>
+                <Ink i={8} d="M270 219c0-18 26-20 36 0zM277 213h1M283 204c-4-9 10-11 8-1M306 218c10 2 6-12 12-12M258 219v-12l12 12" />
             </g>
             <g className={styles.toss}>
                 <circle fill="#e0674f" cx="196" cy="112" r="7" />
@@ -149,6 +166,17 @@ function Dinner({ lines }: { lines: string[] }) {
                     <Ink i={9 + n} className={styles.green} d={`M${x - 14} 157c6-12 22-12 28 0`} />
                 </g>
             ))}
+            {/* the dog waiting under the table */}
+            <g className={styles.dog}>
+                <g className={styles.paint}>
+                    <path fill="#c98d4f" d="M92 220c-4-20 8-28 24-26l4-10c2-8 24-8 26 0l2 14c0 8-6 12-14 12l-2 10z" />
+                    <path fill="#7a4a28" d="M121 182c-10 0-12 16-6 20l8-12zM145 182c10 0 10 16 4 20l-6-12z" />
+                </g>
+                <Ink i={11} d="M92 220c-4-20 8-28 24-26l4-10c2-8 24-8 26 0l2 14c0 8-6 12-14 12l-2 10M121 182c-10 0-12 16-6 20l8-12M145 182c10 0 10 16 4 20l-6-12M128 190h1M140 190h1M131 198h7M134 202c0 8 8 8 6 0" />
+                <g className={styles.dogTail}>
+                    <Ink i={12} d="M93 208c-10-2-12-12-8-20" />
+                </g>
+            </g>
             <g className={styles.hearts} fill="#e0674f" stroke="none">
                 {[104, 210].map((x) => (
                     <path key={x} d={`M${x} 92c-14-9-8-20 0-12 8-8 14 3 0 12z`} />
@@ -159,6 +187,8 @@ function Dinner({ lines }: { lines: string[] }) {
 }
 
 /** A day in the mess, told in three hand-drawn panels. */
+export { Dinner as DinnerScene };
+
 export function KitchenStory({ hint, lines }: { hint: string; lines: Record<"bazaar" | "cook" | "dinner", string[]> }) {
     return (
         <div className={styles.story}>

@@ -17,6 +17,7 @@
 
 /* ── Brand panel ─────────────────────────────────────────────────────────── */
 .visual {
+    --lp-margin: #e0674f;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -84,18 +85,10 @@
     gap: var(--space-2);
 }
 
-.brandMark {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    margin-bottom: var(--space-2);
-    border-radius: 14px;
-    background: var(--color-lime);
-    color: var(--color-on-lime);
-}
-
 .brandName {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
     font-family: var(--font-logo);
     font-size: var(--text-4xl);
     font-weight: 800;
@@ -127,78 +120,21 @@
     }
 }
 
-/* One page of this month's khata: the meal-rate arithmetic the app does for the mess.
-   Tablets and desktop only; on phones the panel is a short band. */
-.ledger {
+/* The mess at dinner. Tablets and desktop only; on phones the panel is a short band. */
+.scene {
     display: none;
+    /* the drawing's colours, on this dark panel */
+    --lp-card: #2b2721;
+    --lp-ink-2: #aaa294;
+    --lp-margin: #e0674f;
 }
 
 @media (min-width: 768px) {
-    .ledger {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-        max-width: 360px;
-        padding: var(--space-5);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: var(--radius-xl);
-        background: rgba(255, 255, 255, 0.04);
+    .scene {
+        display: block;
+        width: 100%;
+        max-width: 440px;
     }
-}
-
-.ledgerTitle {
-    font-size: var(--text-sm);
-    color: rgba(247, 244, 238, 0.7);
-}
-
-.ledgerRows {
-    display: flex;
-    flex-direction: column;
-}
-
-.ledgerRow {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding: var(--space-2) 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: var(--text-sm);
-}
-
-.ledgerRow span:first-child {
-    color: rgba(247, 244, 238, 0.7);
-}
-
-.ledgerRow span:last-child,
-.ledgerRate span:last-child {
-    font-family: var(--font-display);
-    font-variant-numeric: tabular-nums;
-}
-
-.ledgerRate {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-top: var(--space-2);
-    border-top: 1px solid rgba(255, 255, 255, 0.24);
-}
-
-.ledgerRate span:first-child {
-    font-size: var(--text-sm);
-}
-
-.ledgerRate span:last-child {
-    font-size: var(--text-3xl);
-    font-weight: 500;
-    line-height: 1;
-    color: var(--color-lime);
-}
-
-.ledgerNote {
-    font-size: var(--text-xs);
-    color: rgba(247, 244, 238, 0.55);
 }
 
 /* ── Form side ───────────────────────────────────────────────────────────── */

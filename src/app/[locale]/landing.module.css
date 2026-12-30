@@ -61,10 +61,6 @@
     border-radius: 6px;
 }
 
-.mark {
-    flex: none;
-}
-
 /* ── Nav ─────────────────────────────────────────────────────────────────── */
 .navbar {
     position: sticky;
